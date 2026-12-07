@@ -18,6 +18,7 @@ updates:
       default-days: 3
     labels:
       - github-actions
+      - tms-backend
 
   - package-ecosystem: "gradle"
     directory: "/"
@@ -27,6 +28,11 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "08:00"
+    labels:
+      - gradle-dependency
+      - tms-backend
+    cooldown:
+      default-days: 3
     groups:
       libs-minor:
         patterns:
@@ -59,9 +65,3 @@ updates:
       gradle-wrapper:
         patterns:
           - "gradle-wrapper"
-
-    labels:
-      - gradle
-      - dependencies
-    cooldown:
-      default-days: 3
