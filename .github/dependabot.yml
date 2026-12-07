@@ -28,65 +28,40 @@ updates:
       day: "monday"
       time: "08:00"
     groups:
-      runtime-libs:
-        patterns:
-          - "gradle-wrapper"
-          - "io.ktor:*"
-          - "com.github.seratch:*"
-          - "org.jetbrains.kotlin:*"
-          - "io.github.oshai:*"
-          - "org.jetbrains.kotlinx*"
-          - "com.zaxxer:*"
-          - "org.postgresql:*"
-          - "org.flywaydb:*"
-          - "io.prometheus:*"
-          - "io.micrometer:*"
-          - "ch.qos.logback:*"
-          - "net.logstash.logback:*"
-          - "org.apache.*"
-          - "org.slf4j:*"
-          - "org.junit.jupiter:*"
-          - "com.fasterxml.jackson*"
-          - "com.github.ben-manes.caffeine:*"
-          - "com.expediagroup:*"
-        update-types:
-          - "minor"
-          - "patch"
-
-      test-libs:
-        patterns:
-          - "io.kotest:*"
-          - "io.mockk:*"
-          - "org.junit.platform:*"
-          - "org.testcontainers:*"
-          - "io.mockk"
-        update-types:
-          - "minor"
-          - "patch"
-
-      plugins-libs:
-        patterns:
-          - "org.jetbrains.kotlin.jvm*"
-          - "org.jetbrains.kotlin.plugin*"
-          - "no.nav.tms.jarBundling*"
-        update-types:
-          - "minor"
-          - "patch"
-      tms-libs:
-        patterns:
-          - "no.nav.tms*:*"
-        update-types:
-          - "minor"
-          - "patch"
-
-      gradle-major:
+      libs-minor:
         patterns:
           - "*"
+        exclude-patterns:
+          - "gradle-wrapper"
+        update-types:
+          - "minor"
+          - "patch"
+
+      external-libs-major:
+        libs-minor:
+          patterns:
+            - "*"
+          exclude-patterns:
+            - "no.nav.tms*"
+            - "gradle-wrapper"
+          update-types:
+            - "major"
+            - "patch"
+
+      internal-libs-major:
+        patterns:
+          - "no.nav.tms.common:*"
+          - "no.nav.tms.kafka:*"
+          - "no.nav.tms.token.support:*"
         update-types:
           - "major"
+
+      gradle-wrapper:
+        patterns:
+          - "gradle-wrapper"
 
     labels:
       - gradle
       - dependencies
     cooldown:
-      default-days: 7
+      default-days: 3

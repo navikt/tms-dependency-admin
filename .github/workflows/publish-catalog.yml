@@ -20,18 +20,22 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
+
       - name: Verify version catalog
         run: ./gradlew :dependency-verify:verifyVersionCatalogResolves
+
       - name: Set release version
         run: |
           TAG_NAME="$(TZ=Europe/Oslo date +%Y%m%d).${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
           echo "RELEASE_TAG=$TAG_NAME" >> "$GITHUB_ENV"
+
       - name: Publish catalog
         run: ./gradlew :publishMavenPublicationToGitHubPackagesRepository
         env:
           ORG_GRADLE_PROJECT_catalogVersion: ${{ env.RELEASE_TAG }}
           ORG_GRADLE_PROJECT_githubUsername: ${{ github.actor }}
           ORG_GRADLE_PROJECT_githubPassword: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: ncipollo/release-action@v1
         with:
           tag: ${{ env.RELEASE_TAG }}
