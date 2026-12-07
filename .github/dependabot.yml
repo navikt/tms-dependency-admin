@@ -44,15 +44,13 @@ updates:
           - "patch"
 
       external-libs-major:
-        libs-minor:
-          patterns:
-            - "*"
-          exclude-patterns:
-            - "no.nav.tms*"
-            - "gradle-wrapper"
-          update-types:
-            - "major"
-            - "patch"
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "no.nav.tms*"
+          - "gradle-wrapper"
+        update-types:
+          - "major"
 
       internal-libs-major:
         patterns:
