@@ -39,10 +39,8 @@ publishing {
             name = "GitHubPackages"
             url = gitHubPackagesUrl
             credentials {
-                val githubUsername: String? by project
-                val githubPassword: String? by project
-                username = githubUsername
-                password = githubPassword
+                username = providers.gradleProperty("githubUsername").orNull
+                password = providers.gradleProperty("githubPassword").orNull
             }
         }
     }
