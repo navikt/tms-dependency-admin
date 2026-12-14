@@ -85,7 +85,7 @@ logback-encoder = { group = "net.logstash.logback", name = "logstash-logback-enc
 
 micrometer-registryPrometheus = { group = "io.micrometer", name = "micrometer-registry-prometheus", version = "1.18.0" }
 
-mockk = { group = "io.mockk", name = "mockk", version = "1.14.12" }
+mockk = { group = "io.mockk", name = "mockk", version = "1.14.13" }
 
 postgresql = { group = "org.postgresql", name = "postgresql", version = "42.7.15" }
 
