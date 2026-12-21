@@ -19,7 +19,7 @@ tmsKafkaTools = "2.5.1"
 tmsKtorSupport = "6.0.4"
 tmsJarBundling = "0.1.0"
 jackson3AnotationVersion = "3.0-rc5"
-jackson3Version = "3.3.0"
+jackson3Version = "3.3.1"
 
 [libraries]
 
